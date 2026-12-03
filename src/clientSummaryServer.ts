@@ -222,7 +222,6 @@ export function createClientSummaryHandler(
         typeof record.clientId === "string" &&
         record.clientId === clientId,
     );
-    const discardedCount = records.length - ownRecords.length;
 
     const resumen: ClientSummary = summarizeClientFeedback(ownRecords, {
       from,
@@ -236,9 +235,6 @@ export function createClientSummaryHandler(
       generado_en: new Date().toISOString(),
       nota: "Resumen en estado borrador; requiere revision humana antes de enviarse al cliente.",
     };
-    if (discardedCount > 0) {
-      body.meta = { recordsDescartados: discardedCount };
-    }
     return response(200, body);
   };
 }
