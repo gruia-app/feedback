@@ -295,7 +295,7 @@ describe("createClientSummaryHandler - aggregation and isolation", () => {
     // The backend was queried for cli-a only; foreign records are discarded.
     assert.equal(backend.calls.list.length, 1);
     assert.equal(backend.calls.list[0].clientId, "cli-a");
-    assert.equal(res.body.meta.recordsDescartados, 2);
+    assert.deepEqual(Object.keys(res.body).sort(), ["generado_en", "nota", "ok", "resumen"]);
   });
 
   it("returns a draft summary body without raw records or tokens", async () => {
